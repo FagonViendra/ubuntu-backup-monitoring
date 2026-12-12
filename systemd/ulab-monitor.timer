@@ -1,0 +1,10 @@
+[Unit]
+Description=Ubuntu lab - sample after one minute, then every five minutes
+
+[Timer]
+OnActiveSec=1min
+OnUnitActiveSec=5min
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

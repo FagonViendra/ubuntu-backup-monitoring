@@ -1,0 +1,23 @@
+PASS T01  Khởi tạo 5 tệp, quyền 700 và từ chối khởi tạo đè
+PASS T02  Kho chưa có bản sao phát cảnh báo NO_BACKUP
+PASS T03  Gói hợp lệ và GNU sha256sum xác minh độc lập
+PASS T04  Khôi phục cả tệp ẩn và tên tiếng Việt có dấu cách
+PASS T05  Từ chối ghi đè đích có sẵn và giữ nguyên nguồn
+PASS T06  Từ chối ID và tên đích nằm ngoài phạm vi cho phép
+PASS T07  Nguồn thiếu hoặc rỗng không tạo phiên bản mới
+PASS T08  Liên kết tượng trưng trong nguồn bị từ chối
+PASS T09  Dung lượng dự phòng vượt chỗ trống, kho không đổi
+PASS T10  Khóa đang bận, lần sao lưu thứ hai thoát 75
+PASS T11  Từ chối cấu hình ngoài miền giá trị
+PASS T12  Đọc /proc và df trên kho hợp lệ với ngưỡng thử 100%
+PASS T13  Hạ ba ngưỡng xuống 0% để kiểm tra nhánh cảnh báo
+PASS T14  Tuổi bản sao 27 giờ vượt ngưỡng 26 giờ
+PASS T15  Sửa gói mới nhất, giám sát cảnh báo và chặn khôi phục
+PASS T16  Chọn bản trước còn tốt và bảo toàn cấu hình hiện tại
+PASS T17  Sau 8 lần sao lưu hợp lệ, giữ đúng các phiên bản 2 đến 8
+PASS T18  Giả lập tar lỗi 42, dọn thư mục tạm và giữ nguyên 7 bản cũ
+PASS T19  Không tự xóa bản cũ sai checksum khi quay vòng
+PASS T20  Thiếu tệp kiểm tra, verify dừng với mã 3
+PASS T21  Bộ lọc từ chối liên kết trong gói dù mã băm trùng
+PASS T22  Nhật ký phân biệt thành công, cảnh báo và lỗi
+RESULT 22/22 PASS

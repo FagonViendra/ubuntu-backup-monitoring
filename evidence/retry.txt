@@ -1,0 +1,14 @@
+2026-12-12T03:57:19Z OK init files=5
+Transient unit parameters
+--property=StartLimitIntervalSec=120s
+--property=StartLimitBurst=3
+--property=Type=exec
+--property=RestartForceExitStatus=75
+--property=RestartSec=30s
+--property=UMask=0077
+--property=NoNewPrivileges=true
+2026-12-12T03:57:19Z ERROR backup busy rc=75
+Read lock released
+2026-12-12T03:58:05Z OK backup id=snap-20261212T035804264142169Z bytes=613
+2026-12-12T03:58:05Z OK verify id=snap-20261212T035804264142169Z
+PASS service retried after lock conflict, exactly one valid backup

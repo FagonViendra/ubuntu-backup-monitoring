@@ -1,0 +1,95 @@
+Trial 1
+2026-12-12T04:38:24Z OK init files=5
+nginx version: nginx/1.24.0 (Ubuntu)
+1. Trang gốc  http://127.0.0.1:49591/index.html
+HTTP 200  SHA-256 8c65874fe50dacca72a5c701de28148261edd8cb9124c840af78885fa24493d1
+2026-12-12T04:38:25Z OK backup id=snap-20261212T043825318590976Z bytes=874
+2026-12-12T04:38:26Z OK monitor cpu=0% ram=9% disk=2% age_s=1 id=snap-20261212T043825318590976Z
+NO_CHANGE monitor OK
+2026-12-12T04:38:27Z OK backup id=snap-20261212T043826957998061Z bytes=627
+2. Trang chủ đã bị di chuyển trong thư mục thử nghiệm. HTTP 404
+2026-12-12T04:38:28Z WARN monitor cpu=0% ram=9% disk=2% age_s=NA id=snap-20261212T043826957998061Z alerts=CHECKSUM
+2026-12-12T04:38:28Z WARN notice job=monitor mode=DRY_RUN status=CHECKSUM
+2026-12-12T04:38:29Z ERROR restore checksum id=snap-20261212T043826957998061Z rc=3
+3. CHECKSUM  monitor=2  restore_B=3  rejected_before_extract=yes
+2026-12-12T04:38:29Z OK verify id=snap-20261212T043825318590976Z
+2026-12-12T04:38:29Z OK restore id=snap-20261212T043825318590976Z name=good
+4. Trang khôi phục trên cùng URL. HTTP 200  SHA-256 8c65874fe50dacca72a5c701de28148261edd8cb9124c840af78885fa24493d1
+PASS Nginx 200/404/200  cmp=0  source_untouched=yes  latest_archive=damaged
+elapsed_ms=2302
+Trial 2
+2026-12-12T04:38:29Z OK init files=5
+nginx version: nginx/1.24.0 (Ubuntu)
+1. Trang gốc  http://127.0.0.1:58639/index.html
+HTTP 200  SHA-256 8c65874fe50dacca72a5c701de28148261edd8cb9124c840af78885fa24493d1
+2026-12-12T04:38:30Z OK backup id=snap-20261212T043829963105870Z bytes=877
+2026-12-12T04:38:31Z OK monitor cpu=0% ram=9% disk=2% age_s=2 id=snap-20261212T043829963105870Z
+NO_CHANGE monitor OK
+2026-12-12T04:38:31Z OK backup id=snap-20261212T043831422423707Z bytes=630
+2. Trang chủ đã bị di chuyển trong thư mục thử nghiệm. HTTP 404
+2026-12-12T04:38:32Z WARN monitor cpu=0% ram=9% disk=2% age_s=NA id=snap-20261212T043831422423707Z alerts=CHECKSUM
+2026-12-12T04:38:32Z WARN notice job=monitor mode=DRY_RUN status=CHECKSUM
+2026-12-12T04:38:32Z ERROR restore checksum id=snap-20261212T043831422423707Z rc=3
+3. CHECKSUM  monitor=2  restore_B=3  rejected_before_extract=yes
+2026-12-12T04:38:32Z OK verify id=snap-20261212T043829963105870Z
+2026-12-12T04:38:33Z OK restore id=snap-20261212T043829963105870Z name=good
+4. Trang khôi phục trên cùng URL. HTTP 200  SHA-256 8c65874fe50dacca72a5c701de28148261edd8cb9124c840af78885fa24493d1
+PASS Nginx 200/404/200  cmp=0  source_untouched=yes  latest_archive=damaged
+elapsed_ms=1715
+Trial 3
+2026-12-12T04:38:33Z OK init files=5
+nginx version: nginx/1.24.0 (Ubuntu)
+1. Trang gốc  http://127.0.0.1:50207/index.html
+HTTP 200  SHA-256 8c65874fe50dacca72a5c701de28148261edd8cb9124c840af78885fa24493d1
+2026-12-12T04:38:33Z OK backup id=snap-20261212T043833612345700Z bytes=877
+2026-12-12T04:38:35Z OK monitor cpu=0% ram=9% disk=2% age_s=2 id=snap-20261212T043833612345700Z
+NO_CHANGE monitor OK
+2026-12-12T04:38:35Z OK backup id=snap-20261212T043835509296638Z bytes=630
+2. Trang chủ đã bị di chuyển trong thư mục thử nghiệm. HTTP 404
+2026-12-12T04:38:37Z WARN monitor cpu=0% ram=9% disk=2% age_s=NA id=snap-20261212T043835509296638Z alerts=CHECKSUM
+2026-12-12T04:38:37Z WARN notice job=monitor mode=DRY_RUN status=CHECKSUM
+2026-12-12T04:38:37Z ERROR restore checksum id=snap-20261212T043835509296638Z rc=3
+3. CHECKSUM  monitor=2  restore_B=3  rejected_before_extract=yes
+2026-12-12T04:38:37Z OK verify id=snap-20261212T043833612345700Z
+2026-12-12T04:38:37Z OK restore id=snap-20261212T043833612345700Z name=good
+4. Trang khôi phục trên cùng URL. HTTP 200  SHA-256 8c65874fe50dacca72a5c701de28148261edd8cb9124c840af78885fa24493d1
+PASS Nginx 200/404/200  cmp=0  source_untouched=yes  latest_archive=damaged
+elapsed_ms=1822
+Trial 4
+2026-12-12T04:38:37Z OK init files=5
+nginx version: nginx/1.24.0 (Ubuntu)
+1. Trang gốc  http://127.0.0.1:35387/index.html
+HTTP 200  SHA-256 8c65874fe50dacca72a5c701de28148261edd8cb9124c840af78885fa24493d1
+2026-12-12T04:38:39Z OK backup id=snap-20261212T043838854858938Z bytes=875
+2026-12-12T04:38:42Z OK monitor cpu=0% ram=9% disk=2% age_s=3 id=snap-20261212T043838854858938Z
+NO_CHANGE monitor OK
+2026-12-12T04:38:42Z OK backup id=snap-20261212T043842764651555Z bytes=631
+2. Trang chủ đã bị di chuyển trong thư mục thử nghiệm. HTTP 404
+2026-12-12T04:38:44Z WARN monitor cpu=0% ram=9% disk=2% age_s=NA id=snap-20261212T043842764651555Z alerts=CHECKSUM
+2026-12-12T04:38:44Z WARN notice job=monitor mode=DRY_RUN status=CHECKSUM
+2026-12-12T04:38:44Z ERROR restore checksum id=snap-20261212T043842764651555Z rc=3
+3. CHECKSUM  monitor=2  restore_B=3  rejected_before_extract=yes
+2026-12-12T04:38:44Z OK verify id=snap-20261212T043838854858938Z
+2026-12-12T04:38:44Z OK restore id=snap-20261212T043838854858938Z name=good
+4. Trang khôi phục trên cùng URL. HTTP 200  SHA-256 8c65874fe50dacca72a5c701de28148261edd8cb9124c840af78885fa24493d1
+PASS Nginx 200/404/200  cmp=0  source_untouched=yes  latest_archive=damaged
+elapsed_ms=1627
+Trial 5
+2026-12-12T04:38:45Z OK init files=5
+nginx version: nginx/1.24.0 (Ubuntu)
+1. Trang gốc  http://127.0.0.1:48551/index.html
+HTTP 200  SHA-256 8c65874fe50dacca72a5c701de28148261edd8cb9124c840af78885fa24493d1
+2026-12-12T04:38:45Z OK backup id=snap-20261212T043845435727062Z bytes=876
+2026-12-12T04:38:46Z OK monitor cpu=0% ram=9% disk=2% age_s=1 id=snap-20261212T043845435727062Z
+NO_CHANGE monitor OK
+2026-12-12T04:38:47Z OK backup id=snap-20261212T043846931589364Z bytes=632
+2. Trang chủ đã bị di chuyển trong thư mục thử nghiệm. HTTP 404
+2026-12-12T04:38:47Z WARN monitor cpu=4% ram=9% disk=2% age_s=NA id=snap-20261212T043846931589364Z alerts=CHECKSUM
+2026-12-12T04:38:47Z WARN notice job=monitor mode=DRY_RUN status=CHECKSUM
+2026-12-12T04:38:47Z ERROR restore checksum id=snap-20261212T043846931589364Z rc=3
+3. CHECKSUM  monitor=2  restore_B=3  rejected_before_extract=yes
+2026-12-12T04:38:47Z OK verify id=snap-20261212T043845435727062Z
+2026-12-12T04:38:47Z OK restore id=snap-20261212T043845435727062Z name=good
+4. Trang khôi phục trên cùng URL. HTTP 200  SHA-256 8c65874fe50dacca72a5c701de28148261edd8cb9124c840af78885fa24493d1
+PASS Nginx 200/404/200  cmp=0  source_untouched=yes  latest_archive=damaged
+elapsed_ms=2489

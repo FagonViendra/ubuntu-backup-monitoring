@@ -1,0 +1,13 @@
+PASS T23  Từ chối lập kho phụ trên cùng hệ thống tệp.
+PASS T24  Sao chép trọn gói A từ /tmp sang /dev/shm và xác minh mã băm.
+PASS T25  Gửi lại cùng phiên bản giữ nguyên hai tệp.
+PASS T26  Chặn bản B hỏng trước khi ghi kho phụ.
+PASS T27  Lấy lại đúng 5/5 tệp trong lab mới khi đường dẫn kho gốc không còn.
+PASS T28  Từ chối nhập gói phụ đã thay đổi.
+PASS T29  Chỉ ghi một cảnh báo khi hai lượt giám sát liên tiếp gặp kho trống.
+PASS T30  Ghi một thông báo phục hồi sau khi tạo bản hợp lệ.
+PASS T31  Từ chối tệp thiết lập có quyền đọc cho nhóm trước khi kết nối.
+PASS T32  API mô phỏng trả 500 rồi 200. Lượt lỗi không làm mất lần thử kế tiếp.
+PASS T33  Xuất HTML ngoại tuyến và giữ ký tự đặc biệt dưới dạng dữ liệu.
+PASS T34  Bảng giám sát trên loopback hiển thị đúng nhật ký, từ chối ghi và đường dẫn ngoài danh sách.
+RESULT 12/12 PASS (T23-T34)

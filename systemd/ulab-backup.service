@@ -1,0 +1,12 @@
+[Unit]
+Description=Ubuntu lab - full file backup
+StartLimitIntervalSec=120s
+StartLimitBurst=3
+
+[Service]
+Type=exec
+RestartForceExitStatus=75
+RestartSec=30s
+UMask=0077
+NoNewPrivileges=true
+ExecStart=/usr/bin/bash %h/ubuntu-lab/lab.sh backup

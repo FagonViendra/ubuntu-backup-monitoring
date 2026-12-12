@@ -1,0 +1,27 @@
+
+1. Tạo mốc A với cấu hình đúng và giữ bản đối chiếu độc lập.
+2026-12-12T03:37:15Z OK init files=5
+port=8080
+mode=lab
+2026-12-12T03:37:15Z OK backup id=snap-20261212T033715570188099Z bytes=613
+2026-12-12T03:37:15Z OK verify id=snap-20261212T033715570188099Z
+
+2. Sửa nhầm cổng, sao lưu mốc B rồi mô phỏng hỏng gói B.
+2026-12-12T03:37:15Z OK backup id=snap-20261212T033715654009421Z bytes=613
+
+3. Giám sát phát hiện lỗi. Hệ thống chặn khôi phục từ B.
+2026-12-12T03:37:15Z WARN monitor cpu=0% ram=9% disk=2% age_s=NA id=snap-20261212T033715654009421Z alerts=CHECKSUM
+exit=2 (expected=2)
+2026-12-12T03:37:15Z ERROR restore checksum id=snap-20261212T033715654009421Z rc=3
+exit=3 (expected=3)
+
+4. Khôi phục từ A vào thư mục riêng. Đối chiếu toàn bộ cây tệp.
+2026-12-12T03:37:15Z OK verify id=snap-20261212T033715570188099Z
+2026-12-12T03:37:15Z OK restore id=snap-20261212T033715570188099Z name=good
+diff -qr exit=0
+Tệp tham chiếu và tệp khôi phục (SHA-256)
+4c582b27ed85cf9bd1179fcb7901b487177c2b687822b2d94bfc83cabc1b8a56  reference/etc/site.conf
+4c582b27ed85cf9bd1179fcb7901b487177c2b687822b2d94bfc83cabc1b8a56  lab/recovered/good/etc/site.conf
+Nguồn hiện tại    port=9090
+Bản khôi phục     port=8080
+PASS 5/5 tệp trùng khớp. Không ghi đè dữ liệu nguồn.

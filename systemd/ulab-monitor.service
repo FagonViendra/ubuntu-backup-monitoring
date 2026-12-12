@@ -1,0 +1,9 @@
+[Unit]
+Description=Ubuntu lab - sample resources and verify latest backup
+
+[Service]
+Type=oneshot
+UMask=0077
+NoNewPrivileges=true
+ExecStart=/usr/bin/bash %h/ubuntu-lab/lab.sh monitor
+SuccessExitStatus=2

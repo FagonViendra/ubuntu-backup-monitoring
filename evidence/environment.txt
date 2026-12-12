@@ -1,0 +1,33 @@
+2026-12-12T11:56:48+07:00
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+6.18.58.1-microsoft-standard-WSL2
+x86_64
+systemd
+systemd 255 (255.4-1ubuntu8.18)
+GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+tar (GNU tar) 1.35
+sha256sum (GNU coreutils) 9.4
+flock from util-linux 2.39.3
+Python 3.12.3
+CPUs=12
+MemTotal:        7949072 kB
+Filesystem=ext4
+PASS bash -n
+7075c60ed9eba599df7b641d3b8f422e1812c33a3481a4e2a70cd28ba66f3174  demo.sh
+19a1de4a800280912bc5f17d42a1d2f79dfe2c06cfb41be9179de6fbb5bbd6ed  lab.sh
+2f34aa85591fc7d5ccd11f107f062e2e0efd2f3678f456455f2a8ca213eeb002  retry-test.sh
+c54342ee79f330e2fc9fafcedc0e1b08df858294007a8747eeb3baf74e0b21ec  tests.sh
+d812ea43b713dfb4ebe4ce6070c81d4e91c0a2302c88e09bd81a6fd93b94b44d  timer-test.sh
+79450d643ac4bed092c201610277eaf758663df14fb98292eaad7778cc290154  web-demo.sh
+430847cbfe461921f9f2ef7825d0aac3a5560422adea6604841cd1aac9265351  benchmark.py
+d730b6618a055b8def93acbeef4d0be8644f4a070229310e5fd6a9bdeb80596e  dashboard.py
+81c406ee23572826c1c8fe60094bf5f8f97a25505995fe56e7bdcd008a6d9efc  extract.py
+8ccbd2aa7c9cf415f9326a8d3d94e5babfc72568f1512283b3f724ae230568e7  integration.py
+d246b7a551628fa69e7e1cd2a37b65251d5f6ef491d380fd268ff35503820cd9  job.py
+3aaf3c0f0e7eeeda2df4708a12f3281f98392564672e90cf38dafb056a5c2ae8  mirror.py
+630939550cc1da11536672eb7f57fe34f11ea1736341689292fa7923a1a4626d  results.py
+c078412dc2eaef3c8c94f2adcd97968433fd09c34f887c7c35950c816f7a1a2e  dashboard.html
+4f24f4d0bb5830b9cab84394b719d04c4b73a644dd17c10dfab72711a8c26a6d  systemd/ulab-backup.service
+f198f71324619a942f848553cc0ca236509c3fc42b20f877b580c8912b655cff  systemd/ulab-backup.timer
+de20a91c0f48bd79077f1e0a63950c822b18ffbe781540525b42ef3da867c662  systemd/ulab-monitor.service
+e23b9e0da53e0791233f03f91fb294a63ce623040e308abcadc5fa840c70a06a  systemd/ulab-monitor.timer

@@ -1,0 +1,18 @@
+PASS systemd-analyze --user verify (4 units)
+Normalized form: *-*-* 02:00:00
+    Next elapse: Sun 2026-12-13 02:00:00 +07
+       (in UTC): Sat 2026-12-12 19:00:00 UTC
+       From now: 15h left
+   Iteration #2: Mon 2026-12-14 02:00:00 +07
+       (in UTC): Sun 2026-12-13 19:00:00 UTC
+       From now: 1 day 15h left
+2026-12-12T03:57:09Z OK init files=5
+Scheduling backup after 2s
+2026-12-12T03:57:09Z
+2026-12-12T03:57:13Z OK backup id=snap-20261212T035713865766879Z bytes=614
+Scheduling monitor after 2s
+2026-12-12T03:57:14Z
+2026-12-12T03:57:17Z OK monitor cpu=0% ram=10% disk=2% age_s=4 id=snap-20261212T035713865766879Z
+2026-12-12T03:57:18Z OK verify id=snap-20261212T035713865766879Z
+2026-12-12T03:57:18Z OK restore id=snap-20261212T035713865766879Z name=recovered
+PASS transient timers, restore and diff
