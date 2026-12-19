@@ -31,6 +31,37 @@ def checkpoint(view):
     }
 
 
+def web_snapshot(number):
+    """Summarize one independent resource incident for the integrated web demo."""
+    scenario, phase = {5: ("disk", 3), 6: ("ram", 3), 7: ("all", 4)}[number]
+    state = checkpoint(simulate(scenario, phase))
+    if state["blocked"]:
+        message = (f"Ổ đĩa đã đầy. Cần {SOURCE + RESERVE} MiB cho dữ liệu và dự phòng. "
+                   "Chặn trước khi nén, giữ các bản sao cũ.")
+    elif state["alerts"]:
+        message = ("Ổ đĩa đã đủ chỗ. RAM vượt ngưỡng nên giám sát cảnh báo. "
+                   "Cảnh báo RAM không tự chặn sao lưu.")
+    else:
+        message = "Mọi chỉ số đã dưới ngưỡng. Dung lượng trống đủ để thử sao lưu lại."
+    state.pop("step")
+    return dict(state, simulated=True, message=message, limits=list(LIMITS.values()))
+
+
+def print_snapshot(number):
+    state = web_snapshot(number)
+    cpu, ram, disk = state["metrics"]
+    print(f"Số liệu giả lập  CPU {cpu}%   RAM {ram}%   Ổ đĩa {disk}%")
+    print(f"Ngưỡng mặc định  CPU {LIMITS['cpu']}%   RAM {LIMITS['ram']}%   Ổ đĩa {LIMITS['disk']}%")
+    print(f"Dung lượng trống giả lập {state['free']:.1f} MiB")
+    if state["monitor"]:
+        print("WARN monitor rc=2 alerts=" + " ".join(state["alerts"]))
+    else:
+        print("OK monitor rc=0")
+    if state["blocked"]:
+        print("ERROR backup low_space rc=1")
+    print(state["message"])
+
+
 def scenario_data(scenario):
     views = [simulate(scenario, i) for i in range(1, 5)]
     return {
@@ -100,8 +131,11 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--auto", action="store_true", help="In liền cả bốn bước")
     mode.add_argument("--export", type=Path, metavar="NEW.html", help="Xuất trang HTML ngoại tuyến mới")
+    mode.add_argument("--web-step", type=int, choices=(5, 6, 7), help=argparse.SUPPRESS)
     args = parser.parse_args()
-    if args.export is None:
+    if args.web_step is not None:
+        print_snapshot(args.web_step)
+    elif args.export is None:
         terminal(args.scenario, args.auto)
     else:
         body = presentation(args.scenario).encode("utf-8")

@@ -153,6 +153,16 @@ h2{font-weight:650;font-size:17px;letter-spacing:-.47px;line-height:1.35}
 .primary:hover{background:#065f4a}
 .primary .icon{width:17px;height:17px}
 #alert{background:#fff7df;border:1px solid #efd69b;color:#895a14;font-size:13px;line-height:1.6;padding:10px 16px;border-radius:10px;margin-bottom:15px}
+#lesson{background:#edf6ff;border:1px solid #cbdff3;border-radius:13px;padding:12px var(--pad);margin-bottom:var(--gap)}
+.lesson-heading,#scenarioValues{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+#lessonKind{background:#d8eaff;color:#14548f}
+#lessonTitle{font-size:16px}
+#lesson.synthetic{border-color:#f3d299;background:#fff9ed}
+#lesson.synthetic #lessonKind{background:#ffe7c3;color:#904609}
+#scenarioValues{margin-top:11px;gap:7px}
+#scenarioValues strong,#scenarioValues code{font-size:13px;background:white;border:1px solid #e6decf;border-radius:7px;padding:4px 10px}
+#scenarioValues .hot{border-color:#f4c3cb;background:#fff0f0;color:#be233e}
+#scenarioNote{font-size:13px;color:#5f523c;margin-top:9px}
 .panel{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 4px #273d5304,0 1px 2px #273d5305;min-width:0}
 .playbar{padding:10px 14px;gap:15px;margin-bottom:var(--gap);background:#f4fffb;border-color:#bce8d9}
 #stages{flex:1;gap:6px}
@@ -408,6 +418,16 @@ dialog::backdrop{background:#13274466;backdrop-filter:blur(3px)}
     </div>
   </div>
   <div id="alert" role="status" hidden></div>
+  <section id="lesson" hidden aria-live="polite">
+    <div class="lesson-heading">
+      <span class="pill" id="lessonKind"></span>
+      <h2 id="lessonTitle"></h2>
+    </div>
+    <div id="scenarioInfo" hidden>
+      <div id="scenarioValues"></div>
+      <p id="scenarioNote"></p>
+    </div>
+  </section>
   <div class="playbar panel" hidden id="playbar">
     <button id="toggle" class="sq" title="Tạm dừng" aria-label="Tạm dừng"></button>
     <div id="stages"></div>
@@ -416,7 +436,7 @@ dialog::backdrop{background:#13274466;backdrop-filter:blur(3px)}
   <section class="cards" id="cards" aria-label="Trạng thái dịch vụ và các bản sao"></section>
   <div class="middle">
     <section class="panel resources">
-      <div class="section-title"><h2>Tài nguyên Ubuntu</h2><span class="note" id="counter"></span></div>
+      <div class="section-title"><h2 id="resourcesTitle">Tài nguyên Ubuntu</h2><span class="note" id="counter"></span></div>
       <div id="metrics"></div>
     </section>
     <section class="panel recovery">
@@ -680,6 +700,24 @@ function detail(which){
   hideTip();
   $('modal').showModal()
 }
+function lesson(p){
+  const sim=p?.simulation;
+  $('lesson').hidden=!p;
+  put('resourcesTitle',sim?'Ubuntu · Số đo thật':'Tài nguyên Ubuntu');
+  if(!p)return;
+  $('lesson').classList.toggle('synthetic',!!sim);
+  put('lessonKind','Bước '+p.number+'/'+p.total+' · '+(sim?'MÔ PHỎNG':'NGINX THẬT'));
+  put('lessonTitle',p.title);
+  $('scenarioInfo').hidden=!sim;
+  if(!sim)return;
+  const boxes=sim.metrics.map((v,i)=>
+    '<strong class="'+(v>=sim.limits[i]?'hot':'')+'">'+metrics[i][1]+' '+fmt(v)+'%</strong>');
+  boxes.push('<strong>Còn '+fmt(sim.free)+' MiB</strong>');
+  boxes.push('<code>monitor='+fmt(sim.monitor)+(sim.alerts.length?' · '+esc(sim.alerts.join(' ')):'')+'</code>');
+  if(sim.blocked)boxes.push('<code class="hot">low_space · rc=1</code>');
+  html('scenarioValues',boxes.join(''));
+  put('scenarioNote',sim.message);
+}
 function render(){
   const v=dataForDisplay(),s=view=facts(v);
   const recording=!connected||v.mode==='log', lost=broken&&connected&&!replay;
@@ -708,7 +746,7 @@ function render(){
     $('toggle').title=loop?'Tạm dừng':'Tiếp tục';
     $('toggle').setAttribute('aria-label',$('toggle').title);
   }
-  updateCards(s);resourcePanel(s);recovery(s);events(s);
+  lesson(v.presentation);updateCards(s);resourcePanel(s);recovery(s);events(s);
   const first=s.points.at(0)?.[0]||s.l[0]?.time;
   put('last',first?clock(first)+' – '+clock(s.now)+' · UTC+7':'UTC+7');
   put('foot',(s.v.stepped&&webEvent(s.l,'missing')?'¹ Tính cả thời gian chờ Enter. ':'')+(s.points.length?'Đỏ khi có mẫu lỗi, xám khi chưa đo.':'Các vạch thể hiện những lần kiểm tra được ghi trong nhật ký.'));

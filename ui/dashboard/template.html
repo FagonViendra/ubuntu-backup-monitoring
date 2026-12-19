@@ -42,6 +42,16 @@
     </div>
   </div>
   <div id="alert" role="status" hidden></div>
+  <section id="lesson" hidden aria-live="polite">
+    <div class="lesson-heading">
+      <span class="pill" id="lessonKind"></span>
+      <h2 id="lessonTitle"></h2>
+    </div>
+    <div id="scenarioInfo" hidden>
+      <div id="scenarioValues"></div>
+      <p id="scenarioNote"></p>
+    </div>
+  </section>
   <div class="playbar panel" hidden id="playbar">
     <button id="toggle" class="sq" title="Tạm dừng" aria-label="Tạm dừng"></button>
     <div id="stages"></div>
@@ -50,7 +60,7 @@
   <section class="cards" id="cards" aria-label="Trạng thái dịch vụ và các bản sao"></section>
   <div class="middle">
     <section class="panel resources">
-      <div class="section-title"><h2>Tài nguyên Ubuntu</h2><span class="note" id="counter"></span></div>
+      <div class="section-title"><h2 id="resourcesTitle">Tài nguyên Ubuntu</h2><span class="note" id="counter"></span></div>
       <div id="metrics"></div>
     </section>
     <section class="panel recovery">

@@ -24,7 +24,7 @@ bash demo.sh
 
 Trong Terminal, nhấn **Enter** trước mỗi bước trong bốn bước. Dòng cuối báo `PASS 5/5` khi cả năm tệp khôi phục khớp bản tham chiếu. Chạy `bash demo.sh --auto` để bỏ qua các lần chờ. Tập lệnh chạy bằng tài khoản thường và tự dọn dữ liệu thử. Lịch systemd và kết nối Telegram đều tắt mặc định.
 
-Để xem **HTTP 200 → 404 → chặn B → 200**, [chuẩn bị Nginx](#trình-diễn-nginx-theo-bốn-mốc) rồi [mở bảng giám sát trực tiếp](#bảng-giám-sát-và-bản-phát-lại). [Thư mục ui](ui/) chứa mã HTML, CSS, JavaScript, ảnh, phông chữ và cách dựng lại hai trang.
+Để trình diễn cả **khôi phục Nginx, đầy ổ đĩa và RAM cao**, [chuẩn bị Nginx](#trình-diễn-nginx-và-sự-cố-tài-nguyên) rồi chạy `bash web-demo.sh --step`. Có thể [mở bảng giám sát trực tiếp](#bảng-giám-sát-và-bản-phát-lại) để chiếu lên màn hình. [Thư mục ui](ui/) chứa mã HTML, CSS, JavaScript, ảnh, phông chữ và cách dựng lại hai trang.
 
 ## Xem lại sự cố trên trình duyệt
 
@@ -128,7 +128,7 @@ python3 benchmark.py > ket-qua-moi.csv
 
 Mỗi lượt xử lý 8 MiB dữ liệu tổng hợp. Chương trình chạy 5 lượt cho mỗi bộ, thay đổi thứ tự ba bộ sau từng vòng. `backup_ms` và `restore_ms` đo thời gian của lệnh tương ứng, không gồm tạo dữ liệu và chạy `diff`. Hãy so sánh cột `diff_rc` trước. Mã 0 cho biết hai cây không có khác biệt về tên và nội dung. Số byte và thời gian có thể thay đổi giữa các máy.
 
-## Trình diễn Nginx theo bốn mốc
+## Trình diễn Nginx và sự cố tài nguyên
 
 Bài này cần `curl`, `cmp`, Python 3.12 và Nginx. Kịch bản khởi chạy một tiến trình Nginx riêng trên cổng trống của `127.0.0.1`. Cấu hình, PID và nhật ký nằm trong thư mục tạm. Không cần sửa dịch vụ web có sẵn. Nếu máy có `/usr/sbin/nginx` hoặc lệnh `nginx` trong PATH, chạy ngay phần trình diễn. Nếu chưa có, có thể tải gói của Ubuntu 24.04 từ kho APT đã cấu hình và giải nén riêng trước buổi học.
 
@@ -148,7 +148,16 @@ bash web-demo.sh --step
 1. Mở đúng URL mà Terminal in ra. Trang gốc trả HTTP 200. Địa chỉ này chỉ tồn tại khi kịch bản đang chạy.
 2. Nhấn Enter. Chương trình di chuyển trang trong thư mục mẫu. Tải lại cùng URL để nhìn thấy HTTP 404.
 3. Nhấn Enter. Giám sát phát hiện `CHECKSUM`. Lệnh khôi phục B bị từ chối với mã 3 trước khi giải nén.
-4. Nhấn Enter. Chương trình chọn A, đối chiếu nội dung, đổi đích phục vụ của Nginx rồi kiểm tra lại. Làm mới URL để xem trang gốc. Nhấn Enter lần cuối để đóng Nginx tạm và dọn dữ liệu mẫu.
+4. Nhấn Enter. Chương trình chọn A, đối chiếu nội dung, đổi đích phục vụ của Nginx rồi kiểm tra lại. Làm mới URL để xem trang gốc.
+5. Nhấn Enter để **mô phỏng đầy ổ**. Ổ giả lập đạt 100%, còn 0 MiB. Với yêu cầu 24 MiB, phép kiểm tra dung lượng báo `low_space` và minh họa việc chặn sao lưu trước khi nén.
+6. Nhấn Enter để **mô phỏng RAM cao**. Dung lượng ổ đĩa đã đủ, RAM giả lập đạt 98%, vượt ngưỡng 85%. Giám sát cảnh báo `RAM` với mã 2.
+7. Nhấn Enter để **mô phỏng phục hồi tài nguyên**. Các chỉ số giả lập trở về dưới ngưỡng. Kịch bản kiểm tra lại trang Nginx thật vẫn trả HTTP 200 và trùng từng byte với bản gốc.
+
+Bước 1 tự chạy. Mỗi lần dừng có tiêu đề và lời nhắc bước kế tiếp. Nhấn Enter sau bước 7 để đóng Nginx tạm và dọn dữ liệu mẫu. Nếu chỉ cần bốn bước Nginx ban đầu, chạy `bash web-demo.sh --step --web-only`. Chế độ tự động `bash web-demo.sh` vẫn chỉ đo bốn mốc Nginx.
+
+Các bước 5–7 chỉ dùng số liệu dựng sẵn. Bảng giám sát mới hiển thị chúng trong khung **MÔ PHỎNG** riêng, còn biểu đồ Ubuntu tiếp tục dùng số đo thật. Tệp `--record` và nút **Phát lại** giữ bốn mốc web. Các cảnh báo giả lập không đi vào nhật ký thật.
+
+Để kiểm thử cả hai luồng khi đã có Nginx, chạy `python3 -B -m unittest -v test_web_steps`. Hai ca này tạo bản sao tạm của mã nguồn, nhấn Enter qua từng bước bằng một tiến trình riêng và đối chiếu nội dung HTTP, trạng thái mô phỏng cùng nhật ký.
 
 Hai bài thực hành độc lập. `demo.sh` minh họa cấu hình 8080 và 9090 bằng một tệp văn bản. `web-demo.sh` dùng cổng do hệ điều hành cấp và tạo sự cố bằng cách di chuyển `index.html`. Cả hai cùng thêm 7 byte vào bản B để thử cơ chế từ chối gói hỏng.
 

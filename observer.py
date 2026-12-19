@@ -8,6 +8,7 @@ import re
 import stat
 import threading
 import time
+from simulate import web_snapshot
 
 HOME = Path(__file__).resolve().parent
 SNAP = re.compile(r"snap-\d{8}T\d{6,18}Z")
@@ -49,6 +50,24 @@ def active(folder, local=True):
         return (pidfile.stat().st_mtime_ns, log, int(match[1]), pid, b"--step" in cmd)
     except (OSError, ValueError, TypeError, RuntimeError):
         return
+
+
+def presentation_step(folder):
+    """Only a web-demo's private step marker can select a synthetic panel."""
+    try:
+        marker = folder / "demo-step"
+        if not owned(marker) or marker.stat().st_size > 256:
+            return None
+        match = re.fullmatch(r"([1-7])/([47]) ([^\r\n]{1,96})\n", marker.read_text(encoding="utf-8"))
+        if not match or int(match[1]) > int(match[2]):
+            return None
+        number = int(match[1])
+        result = dict(number=number, total=int(match[2]), title=match[3])
+        if number > 4:
+            result["simulation"] = web_snapshot(number)
+        return result
+    except (OSError, ValueError):
+        return None
 
 
 def newest():
@@ -162,6 +181,7 @@ class Watch:
         checks = [b["valid"] for b in backups] + [None,None]
         self.points.append([now,code,latency,cpu,ram,disk,checks[0],checks[1]])
         self.view = dict(mode="live",session=key,port=port,stepped=stepped,stamp=now,
+                         presentation=presentation_step(log.parent.parent) if stepped else None,
                          sha=sha,events=events,archives=backups,points=list(self.points))
 
     def close(self):

@@ -89,6 +89,24 @@ function detail(which){
   hideTip();
   $('modal').showModal()
 }
+function lesson(p){
+  const sim=p?.simulation;
+  $('lesson').hidden=!p;
+  put('resourcesTitle',sim?'Ubuntu · Số đo thật':'Tài nguyên Ubuntu');
+  if(!p)return;
+  $('lesson').classList.toggle('synthetic',!!sim);
+  put('lessonKind','Bước '+p.number+'/'+p.total+' · '+(sim?'MÔ PHỎNG':'NGINX THẬT'));
+  put('lessonTitle',p.title);
+  $('scenarioInfo').hidden=!sim;
+  if(!sim)return;
+  const boxes=sim.metrics.map((v,i)=>
+    '<strong class="'+(v>=sim.limits[i]?'hot':'')+'">'+metrics[i][1]+' '+fmt(v)+'%</strong>');
+  boxes.push('<strong>Còn '+fmt(sim.free)+' MiB</strong>');
+  boxes.push('<code>monitor='+fmt(sim.monitor)+(sim.alerts.length?' · '+esc(sim.alerts.join(' ')):'')+'</code>');
+  if(sim.blocked)boxes.push('<code class="hot">low_space · rc=1</code>');
+  html('scenarioValues',boxes.join(''));
+  put('scenarioNote',sim.message);
+}
 function render(){
   const v=dataForDisplay(),s=view=facts(v);
   const recording=!connected||v.mode==='log', lost=broken&&connected&&!replay;
@@ -117,7 +135,7 @@ function render(){
     $('toggle').title=loop?'Tạm dừng':'Tiếp tục';
     $('toggle').setAttribute('aria-label',$('toggle').title);
   }
-  updateCards(s);resourcePanel(s);recovery(s);events(s);
+  lesson(v.presentation);updateCards(s);resourcePanel(s);recovery(s);events(s);
   const first=s.points.at(0)?.[0]||s.l[0]?.time;
   put('last',first?clock(first)+' – '+clock(s.now)+' · UTC+7':'UTC+7');
   put('foot',(s.v.stepped&&webEvent(s.l,'missing')?'¹ Tính cả thời gian chờ Enter. ':'')+(s.points.length?'Đỏ khi có mẫu lỗi, xám khi chưa đo.':'Các vạch thể hiện những lần kiểm tra được ghi trong nhật ký.'));
