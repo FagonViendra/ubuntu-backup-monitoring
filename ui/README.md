@@ -8,6 +8,7 @@ Hai tệp ở thư mục gốc đã có sẵn ảnh, phông chữ và mã giao d
 | Bố cục bảng giám sát | [dashboard/template.html](dashboard/template.html), [site.css](dashboard/site.css), [adapt.css](dashboard/adapt.css) |
 | Trạng thái, biểu đồ và tương tác | [shared.js](dashboard/shared.js), [visuals.js](dashboard/visuals.js), [actions.js](dashboard/actions.js) |
 | Biểu tượng dùng chung | [ubuntu.svg](ubuntu.svg) |
+| Mô phỏng tài nguyên | [template.html](simulation/template.html), [style.css](simulation/style.css), [view.js](simulation/view.js) |
 
 Tại thư mục gốc, dùng Python 3 để kiểm tra hai tệp HTML mà không ghi dữ liệu.
 
@@ -16,6 +17,8 @@ python3 ui/build.py --check
 ```
 
 Sau khi chỉnh nguồn, chạy `python3 ui/build.py` để ghi lại `index.html` và `dashboard.html`. Lệnh này dùng thư viện chuẩn và tài nguyên đi kèm. Khởi động lại bảng giám sát và chạy phiên Nginx kế tiếp để thấy thay đổi. Tệp `SHA256SUMS` trong gói tải về dùng để đối chiếu bản gốc trước khi chỉnh.
+
+Trang mô phỏng dùng dữ liệu từ [simulation.py](../simulation.py). Chạy `python3 -B simulate.py --export tai-nguyen-moi.html` để tạo bản HTML mới. Lệnh này từ chối ghi đè nếu tệp đích đã tồn tại.
 
 ## Tài nguyên
 

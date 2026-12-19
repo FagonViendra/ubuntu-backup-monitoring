@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f6f9">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Mô phỏng sự cố tài nguyên · Ubuntu Lab</title>
+<link rel="icon" href="data:image/svg+xml;base64,@@FAV@@">
+<style>
+@@FONT@@
+@@CSS@@
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">@@LOGO@@Ubuntu Lab</div>
+    <span class="course">26K1-INS316901</span>
+    <span class="tag">Dữ liệu mô phỏng</span>
+    <button id="expand" title="Toàn màn hình" aria-label="Toàn màn hình" hidden>
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+    </button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1>Sự cố tài nguyên</h1><p>Chọn kịch bản rồi nhấn <kbd>Enter</kbd> để chuyển bước.</p></div>
+    <div class="choices" role="group" aria-label="Chọn kịch bản" id="choices"></div>
+  </div>
+  <nav class="steps" aria-label="Các bước mô phỏng">
+    <div id="phases"></div>
+    <div class="arrows">
+      <button id="back" aria-label="Bước trước" title="Bước trước"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+      <button id="next"><span>Tiếp theo</span><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+    </div>
+  </nav>
+  <div id="cards"></div>
+  <section id="finding" class="box" aria-live="polite">
+    <div>
+      <div id="state"></div>
+      <h2 id="headline"></h2>
+      <p id="explanation"></p>
+    </div>
+    <div class="space">
+      <div class="line"><b>Dung lượng trống</b><strong id="free"></strong></div>
+      <div class="rail"><div id="available"></div><div id="minimum"></div></div>
+      <p id="requirement"></p>
+    </div>
+  </section>
+  <section class="box ledger">
+    <div class="line"><h2>Nhật ký mô phỏng</h2><span id="count"></span></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Bước</th><th>Giám sát</th><th>Ngưỡng bị vượt</th><th>Kiểm tra dung lượng</th></tr></thead>
+        <tbody id="events"></tbody>
+      </table>
+    </div>
+  </section>
+  <footer><span>Dữ liệu dựng sẵn. Mô phỏng chạy ngoại tuyến, tách khỏi phiên Nginx.</span><span>Ubuntu Lab · 26K1-INS316901</span></footer>
+</main>
+<script id="simulation-data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+@@SCRIPT@@
+</script>
+</body>
+</html>

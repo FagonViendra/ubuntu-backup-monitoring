@@ -54,6 +54,7 @@ Chạy `python3 results.py` để tính lại số liệu. Kịch bản Nginx bi
 | Mục đích | Thao tác |
 | --- | --- |
 | Thử khôi phục tệp trong một phút | Chạy `bash demo.sh` rồi nhấn Enter cho từng bước. Dùng `bash demo.sh --auto` để chạy liền. |
+| Trình diễn đầy ổ đĩa, CPU hoặc RAM cao | Mở [mô phỏng tài nguyên](#mô-phỏng-tài-nguyên) hoặc chạy `python3 -B simulate.py all`. |
 | Trình diễn một sự cố web | Chuẩn bị Nginx rồi chạy `bash web-demo.sh --step`. |
 | Xem lại sự cố không cần Ubuntu | Tạo rồi mở `Demo-Ubuntu-3D.html` bằng trình duyệt, chọn **Nhật ký Nginx** rồi **Phát lại**. |
 | Kiểm chứng 34 ca | Chạy `bash tests.sh` và `python3 -B integration.py`. |
@@ -80,6 +81,32 @@ Không cần sudo, không cài dịch vụ và không sửa cấu hình mạng. 
 | Nguồn 9090, bản khôi phục 8080 | Thao tác khôi phục giữ nguyên tệp đang dùng. |
 
 Có thể xem [nhật ký của demo](evidence/demo.txt) để đối chiếu từng bước.
+
+## Mô phỏng tài nguyên
+
+Mở `mo-phong/Tai-nguyen.html` trực tiếp trong trình duyệt sau khi tải dự án. Cũng có thể bấm **Mô phỏng tài nguyên** trên bảng giám sát để mở một tab riêng. Chọn **Tổng hợp**, **Đầy ổ đĩa**, **CPU cao** hoặc **RAM cao**. Nhấn **Enter** để chuyển bước. Phím **←** và **→** cho phép xem lại từng mốc.
+
+Trong Terminal, dùng một trong các lệnh sau. Mỗi lần nhấn Enter sẽ hiện thêm một bước. Thêm `--auto` để in cả bốn bước.
+
+```bash
+python3 -B simulate.py all
+python3 -B simulate.py disk
+python3 -B simulate.py cpu
+python3 -B simulate.py ram
+```
+
+Kịch bản tổng hợp có bốn mốc. Các giá trị, thời gian và mã trả về trong bảng đều là mô phỏng.
+
+| Mốc | CPU | RAM | Ổ đĩa | Kết quả dự kiến |
+| --- | --- | --- | --- | --- |
+| Bình thường | 22% | 48% | 70% | Giám sát trả 0. |
+| Cảnh báo | 88% | 89% | 92% | Giám sát báo `CPU RAM DISK`, mã 2. Vẫn đủ chỗ để tạo gói. |
+| Nguy cấp | 99% | 98% | 100% | Giám sát vẫn trả 2. Kiểm tra dung lượng báo `low_space`, mã 1 trước khi nén. |
+| Phục hồi | 21% | 48% | 72% | Giám sát trở về 0 và dung lượng lại đủ. |
+
+Mỗi mốc thêm 15 mẫu giả lập. Ngưỡng mặc định trong `lab.sh` là CPU và RAM từ 85%, ổ đĩa từ 90%. Kiểm tra dung lượng dùng ổ giả định 1.024 MiB, dữ liệu nguồn 8 MiB và dự phòng 16 MiB. Vì vậy cần tối thiểu 24 MiB trống. Riêng cảnh báo CPU hay RAM cao không chặn sao lưu.
+
+Chương trình dùng số liệu dựng sẵn trong bộ nhớ, tách biệt với dữ liệu thật. Nó không tạo tệp để lấp ổ, tạo tải thử, gọi sao lưu, gửi cảnh báo, ghi nhật ký hệ thống hay thay đổi phiên Nginx. Trang HTML hoạt động ngoại tuyến. Chạy `python3 -B -m unittest -v test_simulation` để kiểm tra mô phỏng.
 
 ## Điều kiện chạy
 

@@ -1,3 +1,4 @@
+$('simulation').hidden=!connected;
 for(let i=0;i<3;i++){
   const b=document.createElement('button');
   b.className='card panel';b.id='card'+i;b.setAttribute('aria-haspopup','dialog');

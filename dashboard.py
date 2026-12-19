@@ -57,6 +57,9 @@ def service(source,port):
                 elif self.path=="/data.json": body=serialize(rows(source) if source else view["events"]);mime="application/json"
                 elif self.path=="/status.json": body=serialize(view);mime="application/json"
                 elif self.path=="/snapshot.html": body=render(view);mime="text/html"
+                elif self.path=="/simulation.html":
+                    body=(Path(__file__).resolve().parent/"mo-phong"/"Tai-nguyen.html").read_text(encoding="utf-8")
+                    mime="text/html"
                 else: return self.send_error(404)
             except OSError: return self.send_error(503)
             data=body.encode("utf-8")

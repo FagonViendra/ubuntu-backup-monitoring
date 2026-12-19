@@ -397,6 +397,7 @@ dialog::backdrop{background:#13274466;backdrop-filter:blur(3px)}
       <div class="source">
         <span id="date"></span><span id="sourceName"></span>
         <a id="address" target="_blank" rel="noopener" hidden><span id="host"></span><i data-i="external"></i></a>
+        <a id="simulation" class="link" href="/simulation.html" target="_blank" rel="noopener" hidden>Mô phỏng tài nguyên <i data-i="external"></i></a>
       </div>
     </div>
     <div class="actions">
@@ -713,6 +714,7 @@ function render(){
   put('foot',(s.v.stepped&&webEvent(s.l,'missing')?'¹ Tính cả thời gian chờ Enter. ':'')+(s.points.length?'Đỏ khi có mẫu lỗi, xám khi chưa đo.':'Các vạch thể hiện những lần kiểm tra được ghi trong nhật ký.'));
 }
 
+$('simulation').hidden=!connected;
 for(let i=0;i<3;i++){
   const b=document.createElement('button');
   b.className='card panel';b.id='card'+i;b.setAttribute('aria-haspopup','dialog');
