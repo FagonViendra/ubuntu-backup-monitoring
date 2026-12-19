@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fa">
+<title>Giám sát sao lưu trên Ubuntu</title>
+<link rel="icon" href="data:image/svg+xml;base64,@@FAV@@">
+<style>
+@@FONT@@
+@@CSS@@
+</style>
+</head>
+<body>
+<header>
+  <div class="shell bar">
+    <div class="brand">@@UBUNTU@@ Ubuntu Lab</div><span class="course">26K1-INS316901</span>
+    <div class="spacer"></div>
+    <div class="state" id="mode" role="status">Đang kết nối</div>
+    <time id="now"></time>
+    <div class="tools">
+      <a class="sq" id="save" href="/snapshot.html" download="Ubuntu-Lab.html" title="Tải bản ghi HTML ngoại tuyến" aria-label="Tải bản ghi HTML ngoại tuyến" hidden><i data-i="download"></i></a>
+      <button class="sq" id="expand" title="Toàn màn hình" aria-label="Toàn màn hình" hidden><i data-i="expand"></i></button>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <div class="headline">
+    <div>
+      <h1>Giám sát sao lưu</h1>
+      <div class="source">
+        <span id="date"></span><span id="sourceName"></span>
+        <a id="address" target="_blank" rel="noopener" hidden><span id="host"></span><i data-i="external"></i></a>
+      </div>
+    </div>
+    <div class="actions">
+      <div class="seg" id="interval" aria-label="Khoảng thời gian của biểu đồ">
+        <button data-window="1">1 phút</button><button data-window="5">5 phút</button><button data-window="15">15 phút</button>
+      </div>
+      <button id="play" class="primary" hidden><i data-i="play"></i>Phát lại</button>
+    </div>
+  </div>
+  <div id="alert" role="status" hidden></div>
+  <div class="playbar panel" hidden id="playbar">
+    <button id="toggle" class="sq" title="Tạm dừng" aria-label="Tạm dừng"></button>
+    <div id="stages"></div>
+    <button id="exitplay" class="small-btn">Thoát phát lại</button>
+  </div>
+  <section class="cards" id="cards" aria-label="Trạng thái dịch vụ và các bản sao"></section>
+  <div class="middle">
+    <section class="panel resources">
+      <div class="section-title"><h2>Tài nguyên Ubuntu</h2><span class="note" id="counter"></span></div>
+      <div id="metrics"></div>
+    </section>
+    <section class="panel recovery">
+      <div class="section-title"><h2>Khôi phục Nginx</h2><span id="elapsed"></span></div>
+      <div id="track"></div>
+      <div class="proofline"><span id="match"></span><button class="link" id="proof">Đối chiếu SHA-256 <i data-i="arrow"></i></button></div>
+    </section>
+  </div>
+  <section class="panel ledger">
+    <div class="ledger-head">
+      <h2>Nhật ký sự kiện <span id="qty"></span></h2>
+      <div class="filters" id="filters">
+        <button data-level="all" aria-pressed="true">Tất cả</button>
+        <button data-level="WARN" aria-pressed="false">Cảnh báo</button>
+        <button data-level="ERROR" aria-pressed="false">Lỗi</button>
+      </div>
+      <label class="search"><i data-i="search"></i><input type="search" id="search" placeholder="Tìm sự kiện" aria-label="Tìm trong nhật ký"></label>
+    </div>
+    <table>
+      <thead><tr><th>Thời gian <span>UTC+7</span></th><th>Tác vụ</th><th>Trạng thái</th><th>Nội dung</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" hidden></p>
+    <button id="more" class="link" hidden></button>
+  </section>
+  <footer><span id="foot"></span><span id="last"></span></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="section-title"><h2 id="modalTitle"></h2><button id="close" class="sq" title="Đóng" aria-label="Đóng"><i data-i="x"></i></button></div>
+  <div id="details"></div>
+</dialog>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+"use strict";
+const connected=/*__LIVE__*/false;
+let feed=/*__VIEW__*/null;
+@@SCRIPT@@
+</script>
+</body>
+</html>

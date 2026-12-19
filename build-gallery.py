@@ -21,7 +21,7 @@ def uri(path):
 
 
 def render():
-    ui = dashboard.page(ROOT / "evidence" / "incident.log")
+    ui = dashboard.page(ROOT / "evidence" / "incident.log", gallery=True)
     library = [
         dict(name=name + ".gif", anim=uri(MEDIA / (name + ".gif")),
              still=uri(MEDIA / "anh-tinh" / (name + ".png")))

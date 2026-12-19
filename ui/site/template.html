@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dbe6f3">
+  <title>Ubuntu Lab</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,@@ICON@@">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #101b32;
+      --orange: #e95420;
+      --muted: #35445f;
+      --gutter: clamp(24px, 6.5vw, 180px);
+      --display: "Ubuntu derivative Lab", system-ui, sans-serif;
+      --mono: "Ubuntu Mono derivative Lab", ui-monospace, monospace;
+      color: var(--ink);
+      background: #dce7f3;
+      font: 400 1rem/1.5 system-ui, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box }
+    body, h1, p { margin: 0 }
+    ::selection { color: white; background: #a43113 }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: clamp(22px, 5vh, 64px) var(--gutter) clamp(16px, 3.5vh, 56px);
+      position: relative;
+      isolation: isolate;
+    }
+    .landscape {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background: linear-gradient(170deg, #d4e2f2, #e6eef7 78%, #f2f7fc);
+    }
+    .landscape img {
+      display: block;
+      position: absolute;
+      right: 0;
+      height: 100%;
+      width: min(100%, 156vh);
+      object-fit: cover;
+      object-position: 16% 48%;
+      transform: scaleX(-1);
+      mask-image: linear-gradient(to right, #000 43%, transparent 99%);
+    }
+    .landscape::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, #edf5ff70, transparent 24%, transparent 78%, #f6faffaf 100%);
+    }
+    .row, .brand, .course, .version, .service, .request, .status, button {
+      display: flex;
+      align-items: center;
+    }
+    .row { justify-content: space-between; gap: 14px }
+    .brand {
+      font: 545 clamp(21px, 1.78vw, 32px)/1 var(--display);
+      letter-spacing: -.04em;
+      gap: .46em;
+    }
+    .brand svg { width: 1.64em; height: 1.64em }
+    .course {
+      gap: .64em;
+      font: 525 clamp(16px, 1.25vw, 23px)/1.2 var(--mono);
+      letter-spacing: .035em;
+    }
+    .icon {
+      width: 1.3em;
+      height: 1.3em;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+      flex: none;
+    }
+    main { align-self: center; padding: 4vh 0 8vh }
+    .version {
+      gap: .9em;
+      font-size: clamp(13px, 1vw, 19px);
+      font-weight: 680;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+    }
+    .version::before {
+      content: "";
+      width: 2.6em;
+      height: 3px;
+      background: var(--orange);
+    }
+    h1 {
+      font: 570 clamp(42px, 8.1vw, 16vh)/1.07 var(--display);
+      letter-spacing: -.061em;
+      margin: .14em 0 .21em -.048em;
+    }
+    h1::after {
+      content: "";
+      display: inline-block;
+      width: .42em;
+      height: .078em;
+      margin-left: .075em;
+      background: var(--orange);
+      border-radius: .008em;
+    }
+    .team {
+      font-size: clamp(17px, 1.73vw, 34px);
+      color: var(--muted);
+      letter-spacing: -.018em;
+      line-height: 1.5;
+    }
+    strong { font-weight: 620; color: var(--ink); white-space: nowrap }
+    footer {
+      border-top: 1px solid #1b335b38;
+      padding-top: clamp(12px, 2.5vh, 42px);
+      font-size: clamp(14px, 1.1vw, 21px);
+    }
+    .service { gap: .6em; font: 525 1.12em/1 var(--display) }
+    .request { gap: 1.25em }
+    .status, .path {
+      font: 480 1.11em/1.1 var(--mono);
+      letter-spacing: .012em;
+    }
+    .path { color: var(--muted) }
+    .status {
+      gap: .65em;
+      padding-left: 1.25em;
+      border-left: 1px solid #1b335b42;
+    }
+    .status::before {
+      content: "";
+      display: block;
+      width: .5em;
+      height: .5em;
+      border-radius: 50%;
+      background: #067755;
+      box-shadow: 0 0 0 .22em #08785418;
+    }
+    button {
+      gap: .7em;
+      background-color: #ffffff42;
+      border: 1px solid #15284b40;
+      border-radius: 9px;
+      font: inherit;
+      color: inherit;
+      font-weight: 545;
+      cursor: pointer;
+      min-height: 44px;
+      padding: .68em 1.1em;
+    }
+    button:hover { background: #ffffffe0; border-color: #15284b80 }
+    button:active { background: #d2deec }
+    button:focus-visible { outline: 3px solid #ae3910; outline-offset: 4px }
+    [hidden], :fullscreen .expand, :root:not(:fullscreen) .shrink { display: none }
+    @media (max-aspect-ratio: 6/5) {
+      .landscape img { object-position: 12% 50% }
+      h1 { font-size: 8.1vw }
+      .team { max-width: 52vw }
+    }
+    @media (max-aspect-ratio: 1/1), (max-width: 600px) and (orientation: portrait) {
+      :root { --gutter: 6vw }
+      body { padding-block: clamp(22px, 4vh, 52px) clamp(15px, 2.8vh, 28px) }
+      main { align-self: start; padding: 7vh 0 39vh }
+      h1 { margin-top: .18em; font-size: min(13vw, 9vh) }
+      .team { max-width: none; font-size: clamp(16px, 3.6vw, 25px) }
+      .version { font-size: clamp(12px, 2.2vw, 16px) }
+      .landscape img {
+        width: 100%;
+        height: 67%;
+        bottom: 0;
+        object-position: 6% 40%;
+        mask-image: linear-gradient(transparent, #000 21%);
+      }
+      .landscape::after {
+        background: linear-gradient(transparent 78%, #f2f8ffc9 100%);
+      }
+      .brand { font-size: clamp(17px, 4vw, 27px) }
+      .course { font-size: clamp(14px, 3vw, 20px) }
+    }
+    @media (max-width: 700px) {
+      .path, button span { display: none }
+      button { padding: 0; width: 44px; justify-content: center }
+      .request { gap: 1em }
+      .status { padding-left: 1em }
+      .course { gap: .35em; letter-spacing: .01em }
+    }
+    @media (max-width: 390px) {
+      .course svg { display: none }
+      main { padding-top: 6vh }
+      .team { font-size: 15px }
+    }
+    @media (max-height: 540px) and (orientation: landscape) {
+      body { padding-block: 4vh 3vh }
+      .brand { font-size: 17px }
+      .course { font-size: 14px }
+      .version { font-size: 11px }
+      main { padding-block: 3vh }
+      h1 { font-size: min(8vw,13.5vh) }
+      .team { font-size: clamp(14px, 2.25vw, 18px) }
+      footer { padding-top: 1vh }
+      button { border-color: transparent; background: transparent }
+    }
+  </style>
+  <style>
+    /* @@LICENSE@@ */
+    @font-face { font-family: "Ubuntu derivative Lab"; font-weight: 100 800; font-display: swap;
+      src: url(data:font/woff2;base64,@@DISPLAY@@) format("woff2"); }
+    @font-face { font-family: "Ubuntu Mono derivative Lab"; font-weight: 400 700; font-display: swap;
+      src: url(data:font/woff2;base64,@@CODE@@) format("woff2"); }
+  </style>
+</head>
+<body>
+  <header class="row">
+    <div class="brand">@@LOGO@@Ubuntu Lab</div>
+    <p class="course">
+      <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6.5 9 3 3-3 3m6 0h4.5"/></svg>
+      26K1-INS316901
+    </p>
+  </header>
+  <main>
+    <p class="version">Phiên bản A</p>
+    <h1>Ubuntu Linux</h1>
+    <p class="team">Trang chủ của nhóm <strong>Diệp, Long và Tuấn.</strong></p>
+  </main>
+  <footer class="row">
+    <div class="request">
+      <span class="service">
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.1M7 17.5h.1"/></svg>
+        Nginx
+      </span>
+      <span class="status" hidden></span>
+      <span class="path">/index.html</span>
+    </div>
+    <button type="button" hidden aria-label="Toàn màn hình" title="Toàn màn hình">
+      <span>Toàn màn hình</span>
+      <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+        <path class="expand" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+        <path class="shrink" d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/>
+      </svg>
+    </button>
+  </footer>
+  <script>
+    // Chỉ hiện mã phản hồi của lần tải trang này. Không tự tải lại khi demo chuyển bước.
+    const code = performance.getEntriesByType("navigation")[0]?.responseStatus;
+    const statusLine = document.querySelector(".status");
+    if (code && /^https?:$/.test(location.protocol)) {
+      statusLine.textContent = "HTTP " + code + (code === 200 ? " OK" : "");
+      statusLine.hidden = false;
+    }
+    const button = document.querySelector("button");
+    function updateLabel() {
+      const label = document.fullscreenElement ? "Thoát toàn màn hình" : "Toàn màn hình";
+      button.querySelector("span").textContent = label;
+      button.title = label;
+      button.setAttribute("aria-label", label);
+    }
+    if (document.fullscreenEnabled) {
+      button.hidden = false;
+      document.addEventListener("fullscreenchange", updateLabel);
+      button.addEventListener("click", async () => {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else await document.documentElement.requestFullscreen();
+        } catch {
+          button.querySelector("span").textContent = "Dùng phím F11";
+          button.title = "Dùng phím F11 để chuyển chế độ toàn màn hình";
+        }
+      });
+    }
+  </script>
+  <!-- Ảnh chụp tại Nam Cực: Freysteinn G. Jonsson, Unsplash License.
+       https://unsplash.com/photos/a-penguin-standing-on-top-of-a-pile-of-snow-kswJUjpE_s0 -->
+  <div class="landscape" aria-hidden="true">
+    <img alt="" src="data:image/webp;base64,@@PHOTO@@">
+  </div>
+</body>
+</html>

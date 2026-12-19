@@ -13,7 +13,7 @@ Bash điều phối GNU tar, gzip, SHA-256 và flock. Hai bộ hẹn giờ syste
 
 ## Chạy nhanh
 
-Dùng tài khoản có quyền đọc repository. Trên Ubuntu, chọn một thư mục đích mới để không ảnh hưởng đến bản có sẵn. Nếu cần dùng cấu hình systemd đi kèm, giữ đúng đường dẫn `~/ubuntu-lab` bên dưới.
+Trên Ubuntu, chọn một thư mục đích mới. Nếu cần dùng cấu hình systemd đi kèm, giữ đường dẫn `~/ubuntu-lab` bên dưới. Có thể tải [gói ZIP trong mục Releases](https://github.com/FagonViendra/ubuntu-backup-monitoring/releases/latest), giải nén rồi chạy hai lệnh cuối trong thư mục vừa giải nén.
 
 ```bash
 git clone https://github.com/FagonViendra/ubuntu-backup-monitoring.git ~/ubuntu-lab
@@ -22,11 +22,15 @@ sha256sum --quiet -c SHA256SUMS
 bash demo.sh
 ```
 
-Kết quả mong đợi là `PASS 5/5`. Tập lệnh chạy bằng tài khoản thường và tự dọn dữ liệu thử. Lịch systemd và kết nối Telegram đều tắt mặc định.
+Trong Terminal, nhấn **Enter** trước mỗi bước trong bốn bước. Dòng cuối báo `PASS 5/5` khi cả năm tệp khôi phục khớp bản tham chiếu. Chạy `bash demo.sh --auto` để bỏ qua các lần chờ. Tập lệnh chạy bằng tài khoản thường và tự dọn dữ liệu thử. Lịch systemd và kết nối Telegram đều tắt mặc định.
+
+Để xem **HTTP 200 → 404 → chặn B → 200**, [chuẩn bị Nginx](#trình-diễn-nginx-theo-bốn-mốc) rồi [mở bảng giám sát trực tiếp](#bảng-giám-sát-và-bản-phát-lại). [Thư mục ui](ui/) chứa mã HTML, CSS, JavaScript, ảnh, phông chữ và cách dựng lại hai trang.
 
 ## Xem lại sự cố trên trình duyệt
 
-Chạy lệnh sau tại thư mục gốc với Python 3.12, sau đó mở `Demo-Ubuntu-3D.html`. Trên Windows có thể thay `python3` bằng `py`. Tệp đích phải chưa tồn tại.
+Sau khi tải dự án, mở `mo-phong/Ubuntu-Lab-3D.html` trực tiếp trong trình duyệt để xoay mô hình, chọn từng thành phần và xem các mốc khôi phục. Tab **Mã nguồn** và **Nhật ký** trong mô hình sử dụng [phiên bản ngày 12/12/2026](https://github.com/FagonViendra/ubuntu-backup-monitoring/tree/2766636ae837849da80996f5ced69f40550f89e4) để giữ đúng số dòng và thời điểm của lần chạy đó. Mã chạy hiện tại nằm ở thư mục gốc.
+
+Để tạo bộ bảy hoạt cảnh riêng, chạy lệnh sau tại thư mục gốc với Python 3.12, sau đó mở `Demo-Ubuntu-3D.html`. Trên Windows có thể thay `python3` bằng `py`. Tệp đích phải chưa tồn tại.
 
 ```bash
 python3 build-gallery.py
@@ -49,7 +53,7 @@ Chạy `python3 results.py` để tính lại số liệu. Kịch bản Nginx bi
 
 | Mục đích | Thao tác |
 | --- | --- |
-| Thử khôi phục tệp trong một phút | Chạy `bash demo.sh`. |
+| Thử khôi phục tệp trong một phút | Chạy `bash demo.sh` rồi nhấn Enter cho từng bước. Dùng `bash demo.sh --auto` để chạy liền. |
 | Trình diễn một sự cố web | Chuẩn bị Nginx rồi chạy `bash web-demo.sh --step`. |
 | Xem lại sự cố không cần Ubuntu | Tạo rồi mở `Demo-Ubuntu-3D.html` bằng trình duyệt, chọn **Nhật ký Nginx** rồi **Phát lại**. |
 | Kiểm chứng 34 ca | Chạy `bash tests.sh` và `python3 -B integration.py`. |
@@ -138,16 +142,28 @@ Chế độ tự động đo sau khi xác nhận HTTP 404 đến khi nhận lạ
 
 ## Bảng giám sát và bản phát lại
 
+Trong Terminal thứ nhất, từ thư mục dự án, chạy
+
+```bash
+python3 -B dashboard.py --follow --port 48765
+```
+
+Mở `http://127.0.0.1:48765/` và giữ Terminal này hoạt động. Trong Terminal thứ hai ở cùng thư mục, sau khi chuẩn bị Nginx theo phần trên, chạy `bash web-demo.sh --step`. Dashboard nhận cổng từ phiên Nginx mới nhất của cùng dự án, theo dõi cả lúc chuyển sang một phiên mới. Bấm địa chỉ ở đầu bảng để mở trang đang được đo. Bài `bash demo.sh` chỉ kiểm tra tệp, không tạo máy chủ Nginx. Bài này dừng trước mỗi bước khi chạy ở Terminal, có thể ép chờ bằng `--step` hoặc chạy tự động bằng `--auto`.
+
+Mỗi giây, một tiến trình Python dùng chung cho các tab đọc tài nguyên Linux từ `/proc` và hệ thống tệp, gửi GET đến `/index.html`, đọc nhật ký và đối chiếu hai gói đầu tiên với tệp `SHA256SUMS`. Các phép đo giữ trong RAM tối đa 15 phút. Phần trăm UP là tỷ lệ mẫu HTTP 200 trên các lần đo trong cửa sổ đang xem. Vạch đỏ có ít nhất một lần lỗi, vạch xám chưa có dữ liệu. Gói chưa tạo không tính vào mẫu. Một gói trong demo được đọc tối đa 16 MiB, trang web tối đa 4 MiB để tính mã băm.
+
+Bấm từng thẻ để xem chi tiết. Khoảng gián đoạn từ 404 đến 200 dựa trên hai mốc nhật ký chính xác tới giây, gồm cả thời gian dừng trình bày. Bấm **Phát lại** để xem bốn mốc hoặc tải bản ghi HTML bằng biểu tượng tải xuống. Bản ghi dùng số đo đã lưu. Khi phiên kết thúc, bảng giữ kết quả cuối, chờ phiên kế tiếp. Nhấn Ctrl+C trong Terminal chạy dashboard để dừng bộ đo.
+
 Bản HTML do `build-gallery.py` tạo chứa 7 hoạt cảnh và diễn biến ghi sẵn ở `evidence/incident.log`. Nút phát lại chuyển qua bốn mốc với khoảng dừng phục vụ thuyết trình. Thời gian thật nằm trên từng dòng nhật ký UTC. Mở tệp trực tiếp bằng Chrome hoặc Edge sau khi tạo xong. Có thể dùng phím trái và phải để đổi mô phỏng, nút **Ảnh tĩnh** để dừng chuyển động, hoặc **Tải GIF** để lấy tệp của cảnh đang mở.
 
 Có thể xuất một bản chỉ có bảng giám sát hoặc theo dõi đường dẫn nhật ký đang cập nhật.
 
 ```bash
 python3 dashboard.py --log evidence/incident.log --export xem-lai.html
-python3 dashboard.py --log evidence/incident.log --port 8765
+python3 dashboard.py --log evidence/incident.log --port 48765
 ```
 
-Mở `http://127.0.0.1:8765/`, nhấn Ctrl+C để dừng. Tệp ví dụ có nội dung cố định. Để theo dõi một kho đang dùng, khởi tạo kho như hướng dẫn bên dưới và chạy `python3 dashboard.py` với cùng `LAB_HOME`. Bảng giám sát chỉ đọc tối đa 300 dòng gần nhất trong phần cuối 256 KiB. Số liệu HTTP xuất hiện khi nhật ký có sự kiện `http` do kịch bản Nginx ghi. Các giá trị CPU, RAM và đĩa là mẫu đo trong nhật ký.
+Mở `http://127.0.0.1:48765/`, nhấn Ctrl+C để dừng. Tệp ví dụ có nội dung cố định. Để theo dõi một kho đang dùng, khởi tạo kho như hướng dẫn bên dưới và chạy `python3 dashboard.py` với cùng `LAB_HOME`. Bảng giám sát chỉ đọc tối đa 300 dòng gần nhất trong phần cuối 256 KiB. Khi xem một nhật ký đã lưu, các mốc HTTP, CPU, RAM và đĩa lấy từ tệp. Không có phép đo mới cho bản ghi ngoại tuyến.
 
 ## Kiểm thử tích hợp và kho phụ
 
@@ -286,8 +302,8 @@ Lệnh dừng không xóa kho. Cấu hình mặc định không gửi cảnh bá
 | `evidence/retry.txt` | Kiểm tra thử lại khi có xung đột khóa. |
 | `evidence/benchmark.csv` | 15 lượt đo gốc, 5 lượt cho mỗi bộ dữ liệu. |
 
-Các tệp trong `evidence/` ghi lại những lần thử riêng. Dấu thời gian của chúng không nhất thiết trùng nhau. Kiểm tra mã nguồn sau khi tải bằng lệnh sau tại thư mục dự án. Lệnh này kiểm tra 18 tệp thực hành Linux. Tệp SHA256SUMS ở thư mục gốc bao gồm cả hướng dẫn, bằng chứng và hoạt cảnh.
+Các tệp trong `evidence/` ghi lại những lần thử riêng. Bảng mã băm của 18 tệp trong `evidence/environment.txt` thuộc phiên bản ngày 12/12/2026. Để kiểm tra toàn bộ mã nguồn, tài nguyên và bằng chứng của bản vừa tải, chạy lệnh sau tại thư mục gốc.
 
 ```bash
-grep -E '^[a-f0-9]{64}  ' evidence/environment.txt | sha256sum -c -
+sha256sum -c SHA256SUMS
 ```

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giám sát sao lưu trên Ubuntu</title>
+<style>
+:root{color-scheme:dark;--bg:#080f20;--card:#111d33;--low:#9fb3cf;--line:#263651;--mint:#64eddd;--orange:#ff9b61;--bad:#ff797f;--white:#eef5ff}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--white);font:16px/1.48 'Segoe UI',Arial,sans-serif;margin:0}
+main{width:min(1150px,93vw);margin:0 auto;padding:19px 0 22px}
+header,article,.spread,nav,section{display:flex;align-items:center;gap:18px}
+.spread,header,nav{justify-content:space-between}
+header{padding:0 0 13px;border-bottom:1px solid var(--line);color:var(--low)}
+strong{font-weight:640;color:var(--white)}
+.logo{display:flex;align-items:center;gap:14px;font-size:17px;letter-spacing:.1px}
+.mark{width:19px;height:19px;display:inline-block;border-radius:50%;border:5px solid var(--mint);border-right-color:var(--orange);transform:rotate(-30deg)}
+h1,h2,p{margin:0}h1{font-size:clamp(27px,3.5vw,43px);letter-spacing:-1.25px;line-height:1.21;font-weight:670}
+h2{font-size:20px;font-weight:630;letter-spacing:-.4px}
+p,small,.muted{color:var(--low)}small{font-size:14px}
+.intro{padding:20px 0 18px}.intro p{margin-top:6px}
+button{font:inherit;color:var(--low);border:0;background:none;cursor:pointer;border-radius:7px;padding:9px 17px;font-weight:600;transition:background .15s,color .15s}
+button:hover{background:#213551;color:white}
+button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+button[aria-pressed=true]{color:#0a1b2d;background:var(--mint)}
+#run{border:1px solid #57718f;color:var(--white);padding:8px 22px}
+nav{background:var(--card);border-radius:11px;padding:6px;gap:5px}
+nav button{flex:1}
+.grid{display:grid;grid-template-columns:1.16fr 1fr 1fr;gap:15px;margin:16px 0}
+article{padding:18px 21px 19px;display:block;background:var(--card);border:1px solid #22314d;border-radius:13px;min-width:0}
+.measure{font-size:14px;font-weight:550;color:var(--low);letter-spacing:.3px}
+.figure{font-size:clamp(29px,3.45vw,48px);line-height:1.26;font-weight:670;letter-spacing:-1px;margin:6px 0 9px;font-variant-numeric:tabular-nums}
+.green{color:var(--mint)}.yellow{color:var(--orange)}.red{color:var(--bad)}
+.mono{font-family:Consolas,monospace;font-size:14px;overflow-wrap:anywhere}
+article p{font-size:15px;line-height:1.42}
+#stats{display:grid;gap:10px;margin-top:13px}
+.stat{display:grid;align-items:center;grid-template-columns:60px 1fr 47px;gap:11px;font-size:15px}
+.stat b{text-align:right;font-variant-numeric:tabular-nums}
+.track{width:100%;background:#293953;border-radius:5px;height:8px;overflow:hidden}
+.track i{background:#68e2d7;height:100%;display:block;border-radius:inherit}
+#trace{margin-top:10px;font-size:13px;color:var(--low)}
+#history{margin:20px 0 11px}
+#filters{display:flex;border:1px solid var(--line);border-radius:8px;padding:3px}
+#filters button{font-size:14px;padding:5px 14px}
+#filters button[aria-pressed=true]{color:#fff;background:#284064}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th,td{padding:9px 13px;border-bottom:1px solid var(--line);font-size:15px}
+th{color:var(--low);font-size:13px;letter-spacing:.3px;font-weight:540;background:#101a2e}
+td:first-child{color:#aebed5}th:nth-child(1){width:14%}th:nth-child(2){width:15%}th:nth-child(3){width:19%}
+td:nth-child(2){font-weight:650}td:nth-child(4){color:#c4d5ee;overflow-wrap:anywhere}
+#foot{padding-top:14px;color:var(--low);font-size:13px}
+#fingerprints{margin-top:16px;border-bottom:1px solid var(--line);font-size:15px;padding:0 0 12px}
+#fingerprints summary{color:var(--mint);cursor:pointer}#proof{margin:12px 0 3px;white-space:pre-wrap;color:#d9e6fa}
+#empty{padding:18px 6px}#mode{color:var(--mint);text-align:right}
+[hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.grid article:last-child{grid-column:1/-1}.intro{align-items:flex-start}#run{white-space:nowrap;padding:8px 12px}nav button{font-size:14px;padding:8px}td,th{padding:8px;font-size:14px}#mode,header{font-size:14px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr;gap:8px}.intro{display:block}#run{margin-top:10px}nav{display:grid;grid-template-columns:1fr 1fr}#history{flex-wrap:wrap;gap:6px}article{padding:15px 18px}.mono{font-size:12px}.logo{font-size:14px;gap:6px}.logo .mark{width:16px;height:16px;border-width:4px}td,th{font-size:12px;padding:7px 4px}th:nth-child(3){width:20%}.figure{font-size:34px}header{font-size:12px}.spread{gap:6px}th:nth-child(1),td:first-child{white-space:nowrap}}
+</style>
+<main>
+<header><div class="logo"><span class="mark"></span><strong>Ubuntu Lab</strong><span>26K1-INS316901</span></div><span id="mode"></span></header>
+<div class="spread intro"><div><h1>Giám sát sao lưu</h1><p id="caption"></p></div><button id="run" hidden>Phát lại</button></div>
+<nav id="tour" aria-label="Các mốc của sự cố" hidden></nav>
+<div class="grid" aria-live="polite">
+<article><div class="measure" id="h0"></div><div class="figure" id="http"></div><p id="web"></p></article>
+<article><div class="measure">Bản sao mới nhất</div><div class="figure" id="integrity"></div><p id="state"></p></article>
+<article><div class="measure">Tài nguyên Ubuntu</div><div id="stats"></div><div id="trace"></div></article>
+</div>
+<div class="spread" id="history"><h2>Nhật ký sự kiện</h2><div id="filters"><button id="all" aria-pressed="true">Tất cả</button><button id="warnings" aria-pressed="false">Cảnh báo và lỗi</button></div></div>
+<table><thead><tr><th>Giờ UTC</th><th>Mức</th><th>Tác vụ</th><th>Chi tiết</th></tr></thead><tbody id="events"></tbody></table>
+<p id="empty" hidden>Không có sự kiện nào trong bộ lọc này.</p>
+<details id="fingerprints"><summary>Đối chiếu SHA-256 của nội dung HTTP</summary><div id="proof" class="mono"></div></details>
+<div id="foot"></div>
+</main>
+<script>
+'use strict';
+const live=/*__LIVE__*/false;
+let log=/*__LOG__*/[];
+const $=id=>document.getElementById(id), el=(tag,t,cls)=>{let e=document.createElement(tag);e.textContent=t;if(cls)e.className=cls;return e};
+const task={init:"Khởi tạo",backup:"Sao lưu",prune:"Xoá bản cũ",monitor:"Giám sát",restore:"Khôi phục",verify:"Xác minh",http:"Nginx",notice:"Thông báo",mirror_push:"Sao chép",mirror_pull:"Nhập kho"};
+const short=x=>(x||'').slice(11,19);
+const info=(row,ids)=>{
+ let f=row.fields,id=f.id,l=ids.indexOf(id),label=id?(l>=0&&ids.length===2?"Bản "+('AB'[l]):id.slice(5,20)):"";
+ if(row.task==="http")return ({initial:"HTTP 200, trang gốc",missing:"HTTP 404, thiếu index.html",restored:"HTTP 200, nội dung đã khôi phục"})[f.stage]||row.detail;
+ if(row.task==="notice" && f.mode)return (f.mode==="DRY_RUN"?"Ghi cục bộ, chưa gửi":"Telegram đã nhận yêu cầu")+", "+f.status;
+ if(row.task==="restore" && f.rc==="3")return label+" sai mã băm, dừng trước khi giải nén.";
+ if(row.task==="restore" && f.name)return label+" vào recovered/"+f.name;
+ if(row.task==="verify" && row.level==="OK")return label+" khớp SHA-256.";
+ if(row.task==="backup" && f.bytes)return label+", "+f.bytes+" byte";
+ if(row.task==="monitor" && f.cpu)return (f.alerts||"Trong ngưỡng")+", CPU "+f.cpu+", RAM "+f.ram+", ổ đĩa "+f.disk;
+ if(row.task==="init" && f.files)return f.files+" tệp mẫu";
+ return row.detail;
+};
+let filtered=false,slide=0,loop=null,bounds=[];
+const press=(b,v)=>b.setAttribute('aria-pressed',String(v));
+function set(id,t,c=''){const a=$(id);a.textContent=t;if(id==="integrity"||id==="http")a.className='figure '+c}
+function prepare(){
+ const original=log.findIndex(a=>a.fields.stage==="initial"), lost=log.findIndex(a=>a.fields.stage==="missing"), stop=log.findIndex(a=>a.task==="restore" && a.fields.rc==="3"), back=log.findIndex(a=>a.fields.stage==="restored");
+ bounds=(!live&&original>=0&&lost>original&&stop>lost&&back>stop)?[original,lost,stop,back]:[];
+ const names=["1. Trang gốc","2. Mất trang","3. Chặn bản B","4. Khôi phục A"];
+ $("run").hidden=$("tour").hidden=bounds.length===0;
+ $("tour").replaceChildren();
+ bounds.forEach((_,i)=>{let b=el("button",names[i]);b.onclick=()=>{halt();slide=i;draw()};$("tour").append(b)});
+ slide=Math.max(0,bounds.length-1);
+ draw();
+}
+function draw(){
+ const data=bounds.length?log.slice(0,bounds[slide]+1):log;
+ const last=k=>data.findLast(x=>x.task===k),latest=last("monitor"), fields=latest?.fields||{}, page=last("http"),archive=data.findLast(x=>x.task==="backup"&&x.level==="OK"), ids=log.filter(x=>x.task==="backup"&&x.level==="OK").map(x=>x.fields.id);
+ const initial=data.find(x=>x.fields.stage==="initial"),final=data.find(x=>x.fields.stage==="restored"),equal=!!(initial&&final&&initial.fields.sha256&&initial.fields.sha256===final.fields.sha256);
+ const end=data.at(-1)?.time||"";
+ const fresh=archive&&fields.id===archive.fields.id;
+ set("mode",live?"Đang đọc nhật ký cục bộ":"Bản ghi ngoại tuyến");
+ set("caption",bounds.length?["Nginx trả đúng nội dung gốc. Nhóm lưu phiên bản A.","Nginx vẫn chạy nhưng không tìm thấy tệp index.html.","Phép kiểm tra SHA-256 phát hiện bản mới nhất đã thay đổi.","Nginx phục vụ lại trang từ bản A. Bản B vẫn hỏng."][slide]:"Lần ghi gần nhất "+(end||"chưa có dữ liệu"));
+ [...$("tour").children].forEach((b,i)=>press(b,i===slide));
+ set("h0",page?"Trang web Nginx":"Lần sao lưu gần nhất");
+ if(page){set("http","HTTP "+page.fields.code,page.fields.code==="200"?"green":"red");
+    set("web",page.fields.stage==="initial"?"Nhóm đã lưu mã băm của trang để đối chiếu.":page.fields.stage==="missing"?"Trang chủ tạm thời không truy cập được.":equal?"Nội dung trùng với trang gốc đến từng byte.":"Cần đối chiếu lại nội dung.");
+ } else{set("http",archive?short(archive.time):"Chưa có",archive?"green":"yellow");set("web",archive?archive.time.slice(0,10)+" UTC, "+archive.fields.bytes+" byte":"Chưa có lần sao lưu thành công trong cửa sổ nhật ký.")}
+ let issue=(fields.alerts||"").split(" ").find(x=>["CHECKSUM","NO_BACKUP","STALE","CLOCK"].includes(x));
+ if(archive&&!fresh){set("integrity","Chờ kiểm tra","yellow");set("state","Chưa có số đo giám sát cho gói mới.")}
+ else if(issue){set("integrity",issue,issue==="CHECKSUM"?"red":"yellow");set("state",({CHECKSUM:"Mã băm không khớp. Không dùng gói này để khôi phục.",NO_BACKUP:"Kho chưa có bản sao.",STALE:"Bản gần nhất đã quá hạn.",CLOCK:"Thời gian của bản sao vượt giờ hệ thống."})[issue]);}
+ else if(latest&&fields.age_s&&fields.age_s!=="NA"){set("integrity","Hợp lệ","green");set("state","Mã băm khớp. Tuổi bản sao lúc kiểm tra là "+fields.age_s+" giây.")}
+ else{set("integrity","Chưa đo","yellow");set("state","Cần một lượt giám sát để xác minh gói.")}
+ $("stats").replaceChildren();
+ for (let [k,n] of [["cpu","CPU"],["ram","RAM"],["disk","Ổ đĩa"]]){
+    let value=fields[k]||"—",d=el("div","","stat"),track=el("div","","track"),bar=el("i","");
+    bar.style.width=Math.min(100,Math.max(0,parseInt(value)||0))+"%";
+    if((fields.alerts||"").split(" ").includes(k.toUpperCase()))bar.style.background="#ff9b61";
+    track.append(bar);d.append(el("span",n),track,el("b",value));$("stats").append(d);
+ }
+ set("trace",latest?"Đo lúc "+short(latest.time)+" UTC":"Chưa có mẫu");
+ const selected=data.slice().reverse().filter(a=>!filtered||a.level!=="OK");
+ $("events").replaceChildren();$("empty").hidden=selected.length>0;
+ for (let row of selected.slice(0,30)){let r=el("tr","");r.append(el("td",short(row.time)),el("td",row.level,({OK:"green",WARN:"yellow",ERROR:"red"})[row.level]),el("td",task[row.task]||row.task),el("td",info(row,ids)));$("events").append(r)}
+ press($("all"),!filtered);press($("warnings"),filtered);
+ $("fingerprints").hidden=!initial;set("proof",initial?"Trang gốc     "+initial.fields.sha256+"\nKhôi phục    "+(final?.fields.sha256||"Chưa có phản hồi sau khôi phục"):"");
+ set("foot",(end?end.slice(0,10)+" UTC. ":"")+"Hiển thị "+Math.min(30,selected.length)+"/"+selected.length+" sự kiện trong bộ lọc. "+(live?"Trang đọc lại nhật ký mỗi 5 giây. Tác vụ giám sát lấy mẫu theo lịch riêng.":"Dữ liệu lấy từ nhật ký thử nghiệm. Trang này không chạy lệnh hệ thống."));
+}
+function halt(){clearInterval(loop);loop=null;set("run","Phát lại")}
+$("run").onclick=()=>{if(loop){halt();return}slide=0;filtered=false;draw();set("run","Dừng");loop=setInterval(()=>{slide++;draw();if(slide>=3)halt()},3200)};
+$("all").onclick=()=>{filtered=false;draw()};$("warnings").onclick=()=>{filtered=true;draw()};
+prepare();
+if(live)setInterval(async()=>{try{let r=await fetch("/data.json",{cache:"no-store"});if(!r.ok)throw Error();log=await r.json();draw()}catch{set("mode","Mất kết nối, đang giữ số đo cũ")}},5000)
+</script>
+</html>

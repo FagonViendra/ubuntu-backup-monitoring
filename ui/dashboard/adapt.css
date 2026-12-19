@@ -1,0 +1,113 @@
+@media(max-width:1140px){
+ :root{--gap:12px;--pad:16px}
+ .shell{width:95%}
+ .name{font-size:14px;gap:7px}
+ .card .pill{font-size:11px;padding:4px 8px}
+ .val strong{font-size:21px}
+ .val small,.tail{font-size:11.5px}
+ .middle{grid-template-columns:1.08fr 1fr}
+ .brand{font-size:19px}
+ .bar{min-height:61px}
+ .headline{margin:19px 0 16px}
+ .ledger-head{gap:8px}
+ .measure b{font-size:22px}
+ .milestone b{font-size:11px}
+ .measure{padding:0 8%}
+ th:first-child{width:16%}
+}
+@media(max-width:960px){
+ :root{--gap:10px;--pad:13px}
+ .bar{gap:13px}.course{padding-left:12px;font-size:13px}
+ .source,.actions button{font-size:12px}.actions{gap:8px}.seg button{padding:6px 9px}.primary{padding:10px 11px}
+ .symbol{width:29px;height:29px;font-size:14px}
+ .card{padding-block:14px}
+ .card .pill{font-size:11px;padding:4px 7px}
+ .val{margin:12px 0}.val strong{font-size:19px}
+ .beats{height:23px}.tail,.val small{font-size:11px}
+ .note{font-size:11px}
+ .middle{grid-template-columns:1fr 1fr}
+ .measure b{font-size:20px}
+ .metric-name{font-size:12px}
+ .proofline .link,#match{font-size:11.5px}
+ .ledger-head{padding-block:13px}.filters button{padding:6px 8px}
+ table{font-size:12px}
+ th,td{padding-block:8px}
+ th span{display:none}
+ h2{font-size:16px}
+ td .pill{font-size:11px}
+ th:last-child{width:30px}
+ #stages button{padding:7px 8px;font-size:12px}
+}
+@media(max-width:800px){
+ .shell{width:94%}
+ .headline{align-items:flex-start;flex-direction:column;gap:12px}
+ .actions{width:100%;justify-content:space-between}
+ .middle{grid-template-columns:1fr}
+ .card .pill .icon{display:none}
+ .val{align-items:flex-start;flex-direction:column;gap:3px}
+ .tail{flex-wrap:wrap;gap:2px;font-size:10px}
+ .name{font-size:13px}
+ .symbol{display:none}
+ .ledger-head{flex-wrap:wrap}
+ .search{width:36%;min-width:145px}
+ th:nth-child(2){width:19%}
+ th:nth-child(3){width:18%}
+ td .icon{display:none}
+ #stages{flex-wrap:wrap}
+ .playbar{gap:5px;flex-wrap:wrap}
+ #sourceName{display:none}
+ .course{display:none}
+}
+@media(max-width:640px){
+ .cards{grid-template-columns:1fr}
+ .card{display:grid;grid-template-columns:1fr auto;row-gap:8px;padding:12px 15px;align-items:center}
+ .top{justify-content:flex-start}
+ .card .pill .icon,.symbol{display:inline-grid}
+ .name{font-size:14px}
+ .val{margin:0;gap:1px;align-items:flex-end}.val strong{font-size:15px;letter-spacing:-.35px}.val small{font-size:11px}
+ .beats,.tail{grid-column:1/-1}
+ .tail{margin-top:-4px;font-size:11px}.beats{height:19px}
+ .bar{min-height:58px;gap:9px}.brand{font-size:16px;gap:7px}.brand svg{width:28px;height:28px}
+ .tools{padding:0;border:none;gap:0}
+ .state{font-size:11px;gap:6px}
+ #now{display:none}
+ h1{font-size:25px}
+ .ledger-head h2{flex:1}
+ .search{order:2;width:42%}
+ #filters{order:3;width:100%}
+ .ledger-head{gap:8px}
+ .ledger-head h2{font-size:15px}
+ .search input{font-size:12px}
+ .playbar{justify-content:space-between}
+ #stages{order:3;flex:0 0 100%;display:grid;grid-template-columns:1fr 1fr}
+ table,tbody,td{display:block}
+ tbody tr{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;align-items:center;border-top:1px solid var(--line);padding:11px var(--pad)}
+ th:last-child,td:last-child,thead{display:none}
+ td{border:0;padding:0}
+ td:nth-child(2){order:-1;font-size:13px}
+ td:nth-child(4){grid-column:1/-1}
+ td:first-child{font-size:12px}
+ .measure b{font-size:18px}
+ .resources,.recovery{padding-block:13px}
+ .graph{height:47px}
+ .note{font-size:10px}
+ .milestone time{font-size:11px}
+ footer{font-size:11px;gap:4px}
+}
+@media(max-width:390px){
+ .symbol{display:none}.val strong{font-size:14px}
+ .section-title h2{font-size:14px}
+ .source{font-size:11px}
+ .milestone b{font-size:10px}
+ .measure b{font-size:16px}
+ .proofline{flex-wrap:wrap}
+ #match,.proofline .link{font-size:11px}
+ .metric-name{gap:4px}
+ .bar{gap:7px}
+ .brand{font-size:15px}
+ .sq{width:30px}
+ .seg button{padding-inline:7px}
+ .top{gap:6px}
+ .card .pill .icon{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

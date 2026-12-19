@@ -45,13 +45,7 @@ url="http://127.0.0.1:$port/index.html"
 get(){ curl -q --noproxy '*' -sS --max-time 3 -o "$sandbox/page" -w '%{http_code}' "$url"; }
 lab init
 src="$LAB_HOME/source/srv/site"
-cat >"$src/index.html" <<'HTML'
-<!doctype html><html lang="vi"><meta charset="utf-8"><title>Ubuntu Lab</title>
-<style>body{background:#080f20;color:#eaf1ff;font:22px system-ui;margin:15vh 10%}
-h1{font-size:clamp(30px,7vw,90px);margin:1rem 0;color:#68eadc}p{color:#b8c9df}</style>
-<main>26K1-INS316901<h1>Ubuntu Linux</h1><p>Trang chủ của nhóm Diệp, Long và Tuấn.</p>
-<p>Phiên bản A</p></main></html>
-HTML
+cp -- "$here/index.html" "$src/index.html"
 cp -- "$src/index.html" "$sandbox/expected"
 ln -s -- "$src" "$sandbox/live"
 mkdir -p "$sandbox/logs"
